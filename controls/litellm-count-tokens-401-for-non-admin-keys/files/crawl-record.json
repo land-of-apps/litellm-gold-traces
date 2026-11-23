@@ -1,0 +1,29 @@
+[
+  {
+    "id": "AI-J26",
+    "name": "fix verified as an admin, the ordinary-user path was never exercised",
+    "family": "J",
+    "repo": "BerriAI/litellm",
+    "repo_kind": "full-stack app with database",
+    "database": "prisma,postgres,migrations",
+    "stars": 30336,
+    "language": "Python",
+    "license": "NOASSERTION",
+    "pr_url": "https://github.com/BerriAI/litellm/pull/15034",
+    "pr_title": "Fix: Add /v1/messages/count_tokens to Anthropic routes for non-admin user access",
+    "merged": true,
+    "agent": "Copilot",
+    "files": [
+      "litellm/proxy/_types.py",
+      "tests/test_litellm/proxy/auth/test_route_checks.py"
+    ],
+    "what_was_seen": "The /v1/messages/count_tokens endpoint worked for admin keys, which bypass the route allow list, and returned 401 for ordinary user keys because the route was never added to anthropic_routes. The one-line fix adds it. The unchanged /v1/messages entry above it shows the list the new route should have joined when it was created.",
+    "hunk": "     anthropic_routes = [\n         \"/v1/messages\",\n+        \"/v1/messages/count_tokens\",\n     ]\n \n     mcp_routes = [",
+    "kind": "fixes",
+    "confidence": "medium",
+    "evidence": "fix PR shows the defect",
+    "repaired": "this PR is the repair",
+    "stage_caught": null,
+    "source": "AIDev pattern search"
+  }
+]
