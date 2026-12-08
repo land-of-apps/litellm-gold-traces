@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong before the fix",
+ "steps": [
+  {
+   "title": "An ordinary user key calls POST /v1/messages/count_tokens",
+   "sub": ""
+  },
+  {
+   "title": "Non-admin keys go through the route check",
+   "sub": "non_proxy_admin_allowed_routes_check"
+  },
+  {
+   "title": "The route is not in anthropic_routes",
+   "sub": "is_llm_api_route returns False",
+   "tone": "bad"
+  },
+  {
+   "title": "The request is refused: 401",
+   "sub": "\"Only proxy admin can be used\u2026\"",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the admin saw when testing",
+  "value": "200 OK",
+  "sub": "Admin keys skip the check",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "What users get",
+  "value": "401",
+  "sub": "Every ordinary key is refused",
+  "tone": "bad"
+ },
+ "caption": "From the code at BASE ebf72f5eb9 (proxy/_types.py anthropic_routes, auth/route_checks.py) and the fix f22fd4cddd (PR 15034)."
+}

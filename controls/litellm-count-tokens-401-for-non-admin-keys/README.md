@@ -1,6 +1,24 @@
 # LiteLLM: `/v1/messages/count_tokens` answers admin keys and refuses ordinary user keys
 
-    upstream       BerriAI/litellm
+<!-- cover:start -->
+## At a glance
+
+LiteLLM is a gateway in front of many AI model APIs. Its new `/v1/messages/count_tokens` route was added and checked with an admin key, which skips the route check. For an ordinary user key, the route was not on the list of model API routes, so every ordinary user got 401 'Only proxy admin can be used…'. PR 15034 adds the route to the list. **Access control, web requests.** Control case (fixed upstream); captured, not reproduced.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## Recordings
+
+This case was captured from the upstream fix and has not been reproduced or recorded with AppMap yet. The issue graph is drawn from the code at the commit before the fix. It is a Python web app, so it could be recorded with appmap-python using an admin key and an ordinary key.
+
+## Where to look
+
+The defect and the fix are quoted from the code in the sections below; the fix itself is in [`files/fix.diff`](files/fix.diff).
+
+---
+<!-- cover:end -->
+
+upstream       BerriAI/litellm
     what it is     LLM gateway. The proxy exposes OpenAI and Anthropic shaped routes behind
                    virtual API keys. Admin keys may call anything. Ordinary user keys may
                    call only the routes on allow lists in `LiteLLMRoutes`
